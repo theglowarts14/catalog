@@ -4,6 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Catalog Creator</title>
+<meta name="claude:search" content="A free-flow catalog creator for product sheets, lookbooks and portfolios. Drag images, PDFs and text onto A4 or Letter pages, auto-fit, snap, multi-select, apply grid or magazine templates, and export a multi-page PDF. Includes header/footer with page numbers and autosave." />
 <link rel="stylesheet" href="styles.css" />
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -60,6 +61,7 @@
       <label class="check"><input type="checkbox" id="snapEnabled" checked /> Snap</label>
       <label>Grid <input type="number" id="snapSize" value="8" min="1" max="100" style="width:48px" /></label>
       <label class="check"><input type="checkbox" id="guidesEnabled" checked /> Guides</label>
+      <button class="btn" id="multiBtn" aria-pressed="false">Select several</button>
       <button class="btn" id="autoFit">Auto-Fit</button>
       <button class="btn" id="autoArrange">Auto-Arrange</button>
     </div>
@@ -79,6 +81,7 @@
 
   <main id="workspace">
     <aside id="sidebar">
+      <button id="sheetToggle" aria-expanded="false">Pages &amp; properties</button>
       <h3>Pages</h3>
       <div id="pageList"></div>
 
@@ -102,9 +105,9 @@
 <div class="modal" id="bulkModal" hidden>
   <div class="modal-content">
     <h2>Bulk Import</h2>
-    <p>Drop a folder of images and (optionally) a CSV mapping filenames to names &amp; numbers.</p>
+    <p>Choose your images and, if you have one, a CSV that maps filenames to names and numbers.</p>
     <div class="prop-row">
-      <label>Image folder (selects all images inside)</label>
+      <label id="bulkImagesLabel">Image folder (selects all images inside)</label>
       <input type="file" id="bulkImages" multiple webkitdirectory directory />
     </div>
     <div class="prop-row">
@@ -148,6 +151,17 @@
   </div>
 </div>
 
+<div class="modal" id="confirmModal" hidden>
+  <div class="modal-content" role="alertdialog" aria-labelledby="confirmText">
+    <p id="confirmText"></p>
+    <div class="modal-actions">
+      <button class="btn" id="confirmNo">Cancel</button>
+      <button class="btn primary" id="confirmYes">OK</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" role="status" hidden></div>
 <div id="exportOverlay" hidden>Generating PDF…</div>
 
 <script src="app.js"></script>

@@ -14,6 +14,9 @@ PDF export.
   (`filename,name,number,price` — header optional). Auto-paginates into a chosen
   grid size.
 
+- Photos are resized to at most 1800 px on import, fill empty template slots first,
+  and are otherwise laid out in a grid.
+
 ### Layout
 - **Free-flow** — drag and resize items anywhere; 8 resize handles per item.
 - **Multi-select** — Shift-click items, or marquee-drag on empty page area.
@@ -46,7 +49,8 @@ PDF export.
 - **Vector PDF** — renders text as real PDF text and images as embedded
   bitmaps via jsPDF. Smaller files, sharper text, selectable copy.
 - Headers, footers, page numbering, borders, backgrounds, captions all rendered
-  natively in the PDF.
+  natively in the PDF. Shadows and rounded photo corners are screen-only.
+- Text outside Latin-1 (such as ₹ or Hindi) is embedded as an image.
 
 ## Run
 
@@ -58,6 +62,11 @@ python3 -m http.server 8000
 ```
 
 (Opening via `file://` mostly works but PDF.js prefers `http://`.)
+
+## Touch
+
+Tap an item to select it, then drag it or its corner handles. Tap a selected text
+block to edit it. **Select several** replaces Shift-click.
 
 ## Keyboard shortcuts
 
